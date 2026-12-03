@@ -1,23 +1,22 @@
-TIMEWISE PWA — Panduan singkat
+TIMEWISE PWA — VERSI AWAL
 
-Isi:
-- index.html: struktur halaman
-- styles.css: desain
-- app.js: timer sesi, pengaturan batas, penyimpanan lokal, pengingat
+Isi folder:
+- index.html: pengantar, dashboard, pengaturan, dan halaman peringatan
+- styles.css: desain responsif
+- app.js: navigasi dan batas waktu custom
 - manifest.webmanifest: identitas PWA
-- sw.js: cache dasar agar halaman bisa dibuka kembali secara offline
+- sw.js: cache offline dasar
 - icons/timewise.svg: ikon
 
-Cara menerbitkan:
-1. Buat repository publik bernama timewise-app di GitHub.
-2. Unggah semua isi folder ini (bukan folder pembungkus timewise-pwa).
-3. Buka Settings > Pages.
-4. Pada Build and deployment pilih Deploy from a branch.
-5. Pilih branch main dan folder /(root), lalu Save.
-6. Tunggu GitHub Pages menerbitkan alamat HTTPS.
-7. Buka alamat itu di Chrome Android. Gunakan menu Chrome > Add to Home screen / Install app.
+BATASAN PENTING:
+Ini prototipe antarmuka PWA. Statistik Instagram/YouTube/TikTok yang tampil adalah DATA CONTOH, bukan data asli Android. PWA tidak dapat membaca UsageStatsManager secara langsung.
+Untuk pemantauan semua aplikasi, perlu aplikasi Android pendamping yang meminta izin Usage Access (PACKAGE_USAGE_STATS), membaca UsageStatsManager, dan mengirimkan data ke dashboard. Notifikasi Android memerlukan POST_NOTIFICATIONS pada Android 13+. Pemeriksaan latar belakang harus memperhitungkan optimasi baterai; WorkManager berkala memiliki interval minimum 15 menit sehingga tidak menjamin peringatan tepat detik batas.
 
-Batasan penting:
-TIMEWISE menghitung sesi ketika pemantauan dimulai di website ini. Ia tidak membaca statistik penggunaan aplikasi Android lain dan tidak memblokir aplikasi.
-Notifikasi browser memerlukan izin. Pengingat batas waktu dijamin berjalan saat halaman aktif; browser/Android dapat menunda timer atau menghentikan halaman di latar belakang. Push notification saat website ditutup memerlukan backend push service yang belum disertakan.
-Data sesi disimpan di browser perangkat ini melalui localStorage.
+CARA PUBLISH:
+1. Ekstrak ZIP.
+2. Upload semua ISI folder ini ke root repository GitHub (bukan folder pembungkus).
+3. Commit ke branch main.
+4. GitHub repository > Settings > Pages.
+5. Pilih Deploy from a branch, branch main, folder /(root), lalu Save.
+6. Tunggu URL GitHub Pages aktif.
+7. Buka URL di Chrome Android > menu > Add to Home screen.

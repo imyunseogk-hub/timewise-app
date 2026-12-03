@@ -1,14 +1,16 @@
 {
-  "id": "./",
-  "name": "TIMEWISE — Screen Time Companion",
+  "name": "TIMEWISE Digital Wellbeing",
   "short_name": "TIMEWISE",
-  "description": "Pengingat untuk membangun kebiasaan digital yang lebih seimbang.",
   "start_url": "./",
-  "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f8fb",
-  "theme_color": "#142b46",
+  "background_color": "#0c1220",
+  "theme_color": "#101827",
   "icons": [
-    {"src":"icons/timewise.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}
+    {
+      "src": "icons/timewise.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
   ]
 }
